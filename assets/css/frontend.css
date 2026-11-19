@@ -1,0 +1,28 @@
+.sim0chw-warning {
+	margin: 1em 0;
+	padding: 0.75em 1em;
+	border: 2px solid #1e1e1e;
+	background: #fff;
+	color: #1e1e1e;
+	font-size: 0.95em;
+	line-height: 1.45;
+}
+
+.sim0chw-warning p {
+	margin: 0;
+}
+
+.sim0chw-warning p + p {
+	margin-top: 0.35em;
+}
+
+.sim0chw-head {
+	font-weight: 700;
+	text-transform: uppercase;
+}
+
+.sim0chw-symbol {
+	display: inline-block;
+	margin-right: 0.45em;
+	vertical-align: -0.12em;
+}

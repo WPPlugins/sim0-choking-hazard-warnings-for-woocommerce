@@ -1,22 +1,22 @@
 === Sim0 Choking Hazard Warnings for WooCommerce ===
 Contributors: joesimo
-Tags: choking hazard, toys, small parts, warning, woocommerce
+Tags: choking hazard, small parts warning, small parts, toys, toy safety
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
 WC requires at least: 8.5
-WC tested up to: 11.2
-Stable tag: 1.0.0
+WC tested up to: 11.3
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Show US choking hazard warnings for toys, balloons, small balls and marbles on WooCommerce product pages.
+Show US choking hazard and small parts warnings for toys, balloons, small balls and marbles on WooCommerce product pages.
 
 == Description ==
 
-US law asks sellers of certain toys and games for young children to show a choking hazard warning. Under 15 U.S.C. 1278(c) and 16 CFR 1500.20, this also applies to a website that offers a direct way to buy the product, so the warning belongs on the product page.
+US law asks sellers of certain toys and games for young children to show a choking hazard warning, including a small parts warning when the product has small parts. Under 15 U.S.C. 1278(c) and 16 CFR 1500.20, this also applies to a website that offers a direct way to buy the product, so the warning belongs on the product page.
 
-Sim0 Choking Hazard Warnings for WooCommerce adds a Choking hazard tab to the product editor. You tick what applies to the product, and the plugin shows the matching cautionary statement from 16 CFR 1500.19 on the product page, under the signal word, the safety alert triangle and the words CHOKING HAZARD.
+Sim0 Choking Hazard Warnings for WooCommerce adds a Choking hazard tab to the product editor. You tick what applies to the product (small parts, balloons, small balls or marbles), and the plugin shows the matching cautionary statement from 16 CFR 1500.19 on the product page, under the signal word, the safety alert triangle and the words CHOKING HAZARD.
 
 = The six statements =
 
@@ -64,6 +64,18 @@ This plugin helps you display choking hazard warnings. It is not legal advice an
 
 == Frequently Asked Questions ==
 
+= I activated the plugin but my shoppers see nothing. What do I do? =
+
+Nothing shows until a choking hazard warning is set up on a product. After activation, a notice on the Dashboard, Plugins and Products screens links to your newest product: open the Choking hazard tab in the Product data box and tick the hazards that apply, then update the product. The notice goes away once that is done, or when you dismiss it. The settings page also says whether anything is showing yet.
+
+= What is a small parts warning? =
+
+A small parts warning is the choking hazard statement for a toy or game with small parts that is meant for children 3 and up. In this plugin, tick Small parts. The product page then shows the statement "Small parts. Not for children under 3 yrs." under the words CHOKING HAZARD. The wording follows 16 CFR 1500.19.
+
+= Does this cover other toy safety labels? =
+
+This plugin covers the six choking hazard statements in 16 CFR 1500.19: small parts, balloons, small balls and marbles. It does not cover other toy safety labels.
+
 = Where are the settings? =
 
 WooCommerce > Settings > Products > Choking hazard.
@@ -94,16 +106,26 @@ Only if you tick "Remove data on uninstall" in the settings before deleting the 
 
 == Screenshots ==
 
-1. A choking hazard warning below the add to cart button on a product page.
-2. The Choking hazard tab in the product editor, with the saved warning preview.
+1. A choking hazard warning for a marble toy below the add to cart button on a product page.
+2. The Choking hazard tab in the product editor, with the saved warning preview for small parts, balloons, small balls or marbles.
 3. Store settings under WooCommerce > Settings > Products > Choking hazard.
 
 == Changelog ==
+
+= 1.0.1 =
+* New setup notice after activation: it links to your newest product and goes away once a product has a warning, or when you dismiss it.
+* The settings page now says whether a warning is showing yet and links to a product page.
+* Removes the per-user dismissal setting on uninstall when "Remove data on uninstall" is ticked.
+* Clearer short description, tags, first paragraph and FAQ, including small parts warning and toy safety wording.
+* Tested with WooCommerce 11.3.
 
 = 1.0.0 =
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Adds a setup notice and a status line on the settings page so it is clear what to do first. No changes to your saved data.
 
 = 1.0.0 =
 Initial release.

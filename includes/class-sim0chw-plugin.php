@@ -28,6 +28,7 @@ final class Sim0CHW_Plugin {
 		if ( is_admin() ) {
 			Sim0CHW_Admin::init();
 			Sim0CHW_Settings::init();
+			Sim0CHW_Onboarding::init();
 		}
 	}
 

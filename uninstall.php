@@ -20,3 +20,6 @@ $sim0chw_options = array( 'signal', 'location', 'remove_data' );
 foreach ( $sim0chw_options as $sim0chw_key ) {
 	delete_option( 'sim0chw_' . $sim0chw_key );
 }
+
+// Per-user dismissal of the setup notice.
+delete_metadata( 'user', 0, 'sim0chw_dismissed_setup', '', true );

@@ -64,7 +64,7 @@ final class Sim0CHW_Settings {
 		return array(
 			array(
 				'title' => __( 'Choking hazard warnings', 'sim0-choking-hazard-warnings-for-woocommerce' ),
-				'desc'  => __( 'Choose the warnings for each product in the product editor (Product data, Choking hazard tab). The text follows 15 U.S.C. 1278 and 16 CFR 1500.19. This plugin displays warnings and is not legal advice.', 'sim0-choking-hazard-warnings-for-woocommerce' ),
+				'desc'  => Sim0CHW_Onboarding::status_html() . "\n\n" . __( 'Choose the warnings for each product in the product editor (Product data, Choking hazard tab). The text follows 15 U.S.C. 1278 and 16 CFR 1500.19. This plugin displays warnings and is not legal advice.', 'sim0-choking-hazard-warnings-for-woocommerce' ),
 				'type'  => 'title',
 				'id'    => 'sim0chw_text',
 			),

@@ -19,7 +19,6 @@ final class Sim0CHW_Plugin {
 	 */
 	public static function init() {
 		if ( ! class_exists( 'WooCommerce' ) ) {
-			add_action( 'admin_notices', array( __CLASS__, 'missing_wc_notice' ) );
 			return;
 		}
 
@@ -30,17 +29,5 @@ final class Sim0CHW_Plugin {
 			Sim0CHW_Settings::init();
 			Sim0CHW_Onboarding::init();
 		}
-	}
-
-	/**
-	 * Notice when WooCommerce is not active.
-	 *
-	 * @return void
-	 */
-	public static function missing_wc_notice() {
-		if ( ! current_user_can( 'activate_plugins' ) ) {
-			return;
-		}
-		echo '<div class="notice notice-error"><p>' . esc_html__( 'Sim0 Choking Hazard Warnings for WooCommerce needs WooCommerce to be installed and active.', 'sim0-choking-hazard-warnings-for-woocommerce' ) . '</p></div>';
 	}
 }

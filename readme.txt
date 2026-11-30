@@ -6,7 +6,7 @@ Tested up to: 7.1
 Requires PHP: 7.4
 WC requires at least: 8.5
 WC tested up to: 11.3
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,6 +55,10 @@ When more than one statement applies, they are shown together under one signal w
 
 This plugin helps you display choking hazard warnings. It is not legal advice and does not decide whether a product needs a warning. That depends on the product, the ages it is meant for and its test results. The plugin does not cover warnings that must be on the product, its packaging or in catalogs. Check your obligations with a qualified advisor.
 
+= Pro version =
+
+This plugin is complete and stays free. A separate paid plugin, [Toy Safety Warnings for WooCommerce](https://joesimo.gumroad.com/l/toy-safety-warnings), is $49 a year and adds an EU age warning, "Not suitable for children under 36 months," plus other EU toy warnings you enter, warnings on shop and category pages, category rules, a warning for each variation, a store default warning, a cart and checkout notice, warnings in customer order emails, a Toys missing a warning report, CSV import and export, and the [toy_safety_warning] shortcode.
+
 == Installation ==
 
 1. Install and activate WooCommerce.
@@ -66,7 +70,7 @@ This plugin helps you display choking hazard warnings. It is not legal advice an
 
 = I activated the plugin but my shoppers see nothing. What do I do? =
 
-Nothing shows until a choking hazard warning is set up on a product. After activation, a notice on the Dashboard, Plugins and Products screens links to your newest product: open the Choking hazard tab in the Product data box and tick the hazards that apply, then update the product. The notice goes away once that is done, or when you dismiss it. The settings page also says whether anything is showing yet.
+Nothing shows until a choking hazard warning is set up on a product. After activation, a short notice on the Plugins screen links to your newest product: open the Choking hazard tab in the Product data box and tick the hazards that apply, then update the product. The notice goes away once that is done, or for good when you dismiss it. The plugin shows no notices on other admin screens. The settings page also says whether anything is showing yet.
 
 = What is a small parts warning? =
 
@@ -104,6 +108,14 @@ No. It makes no external requests and does not track anything. All data stays in
 
 Only if you tick "Remove data on uninstall" in the settings before deleting the plugin. This keeps your warnings safe if you delete and reinstall.
 
+= Which WooCommerce products need a choking hazard warning? =
+
+That depends on the product and the ages it is meant for, so the plugin does not decide it for you. The rules are in 15 U.S.C. 1278 and 16 CFR 1500.19 and 1500.20. Ask a qualified advisor or your testing lab. When a warning applies, tick it in the Choking hazard tab and the plugin shows the statement from 16 CFR 1500.19.
+
+= Is this choking hazard warning plugin free? =
+
+Yes. It is free and GPL licensed, with no ads, no tracking and no external requests.
+
 == Screenshots ==
 
 1. A choking hazard warning for a marble toy below the add to cart button on a product page.
@@ -111,6 +123,9 @@ Only if you tick "Remove data on uninstall" in the settings before deleting the 
 3. Store settings under WooCommerce > Settings > Products > Choking hazard.
 
 == Changelog ==
+
+= 1.0.2 =
+* The setup notice now shows only on the Plugins screen and can be dismissed for good.
 
 = 1.0.1 =
 * New setup notice after activation: it links to your newest product and goes away once a product has a warning, or when you dismiss it.
@@ -123,6 +138,9 @@ Only if you tick "Remove data on uninstall" in the settings before deleting the 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+The setup notice shows only on the Plugins screen.
 
 = 1.0.1 =
 Adds a setup notice and a status line on the settings page so it is clear what to do first. No changes to your saved data.

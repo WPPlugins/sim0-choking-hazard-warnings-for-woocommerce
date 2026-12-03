@@ -6,7 +6,7 @@ Tested up to: 7.1
 Requires PHP: 7.4
 WC requires at least: 8.5
 WC tested up to: 11.3
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,6 +58,8 @@ This plugin helps you display choking hazard warnings. It is not legal advice an
 = Pro version =
 
 This plugin is complete and stays free. A separate paid plugin, [Toy Safety Warnings for WooCommerce](https://joesimo.gumroad.com/l/toy-safety-warnings), is $49 a year and adds an EU age warning, "Not suitable for children under 36 months," plus other EU toy warnings you enter, warnings on shop and category pages, category rules, a warning for each variation, a store default warning, a cart and checkout notice, warnings in customer order emails, a Toys missing a warning report, CSV import and export, and the [toy_safety_warning] shortcode.
+
+Launch offer: 25% off your first year with code LAUNCH25, through December 31, 2026, on the [Toy Safety Warnings for WooCommerce](https://joesimo.gumroad.com/l/toy-safety-warnings?offer_code=LAUNCH25) page.
 
 == Installation ==
 
@@ -124,6 +126,10 @@ Yes. It is free and GPL licensed, with no ads, no tracking and no external reque
 
 == Changelog ==
 
+= 1.0.3 =
+* Settings and Plugins screen: a Get Pro link to the paid Toy Safety Warnings plugin on Gumroad.
+* Readme: launch offer of 25% off the first year with code LAUNCH25, through December 31, 2026.
+
 = 1.0.2 =
 * The setup notice now shows only on the Plugins screen and can be dismissed for good.
 
@@ -138,6 +144,9 @@ Yes. It is free and GPL licensed, with no ads, no tracking and no external reque
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+Adds a Get Pro link on the Plugins screen and on the Choking hazard settings page.
 
 = 1.0.2 =
 The setup notice shows only on the Plugins screen.

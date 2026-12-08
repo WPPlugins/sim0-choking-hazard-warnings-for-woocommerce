@@ -22,6 +22,50 @@ final class Sim0CHW_Admin {
 		add_action( 'woocommerce_product_data_panels', array( __CLASS__, 'render_panel' ) );
 		add_action( 'woocommerce_admin_process_product_object', array( __CLASS__, 'save_product' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue' ) );
+		add_filter( 'manage_edit-product_columns', array( __CLASS__, 'add_list_column' ), 20 );
+		add_action( 'manage_product_posts_custom_column', array( __CLASS__, 'render_list_column' ), 10, 2 );
+	}
+
+	/**
+	 * Add a Choking hazard column to the Products list, so it is easy to see which products still need one.
+	 *
+	 * @param array<string, string> $columns Columns.
+	 * @return array<string, string>
+	 */
+	public static function add_list_column( $columns ) {
+		$out = array();
+		foreach ( $columns as $key => $label ) {
+			if ( 'date' === $key ) {
+				$out['sim0chw'] = __( 'Choking hazard', 'sim0-choking-hazard-warnings-for-woocommerce' );
+			}
+			$out[ $key ] = $label;
+		}
+		if ( ! isset( $out['sim0chw'] ) ) {
+			$out['sim0chw'] = __( 'Choking hazard', 'sim0-choking-hazard-warnings-for-woocommerce' );
+		}
+		return $out;
+	}
+
+	/**
+	 * Render the Choking hazard column: Shown when the product page shows one, Not set otherwise.
+	 *
+	 * @param string $column  Column id.
+	 * @param int    $post_id Product id.
+	 * @return void
+	 */
+	public static function render_list_column( $column, $post_id ) {
+		if ( 'sim0chw' !== $column ) {
+			return;
+		}
+		$product = wc_get_product( $post_id );
+		if ( ! $product instanceof WC_Product ) {
+			return;
+		}
+		if ( null !== Sim0CHW_Data::get_warning( $product ) ) {
+			echo '<span class="sim0chw-col-shown">' . esc_html__( 'Shown', 'sim0-choking-hazard-warnings-for-woocommerce' ) . '</span>';
+		} else {
+			echo '<span class="sim0chw-col-unset">' . esc_html__( 'Not set', 'sim0-choking-hazard-warnings-for-woocommerce' ) . '</span>';
+		}
 	}
 
 	/**
@@ -47,6 +91,13 @@ final class Sim0CHW_Admin {
 	 * @return void
 	 */
 	public static function enqueue( $hook ) {
+		$list_screen = get_current_screen();
+		if ( 'edit.php' === $hook && $list_screen && 'edit-product' === $list_screen->id ) {
+			wp_register_style( 'sim0chw-list', false, array(), SIM0CHW_VERSION );
+			wp_enqueue_style( 'sim0chw-list' );
+			wp_add_inline_style( 'sim0chw-list', '.wp-list-table .column-sim0chw{width:8em;}.sim0chw-col-unset{color:#646970;}' );
+			return;
+		}
 		if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) || 'product' !== get_post_type() ) {
 			return;
 		}

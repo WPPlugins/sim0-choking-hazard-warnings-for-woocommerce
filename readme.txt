@@ -1,22 +1,22 @@
-=== Sim0 Choking Hazard Warnings for WooCommerce ===
+=== Sim0 Choking Hazard and Small Parts Warnings for WooCommerce ===
 Contributors: joesimo
 Tags: choking hazard, small parts warning, small parts, toys, toy safety
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 WC requires at least: 8.5
 WC tested up to: 11.3
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Show US choking hazard and small parts warnings for toys, balloons, small balls and marbles on WooCommerce product pages.
+Add choking hazard and small parts warnings to WooCommerce toy pages: small parts, balloons, small balls and marbles, worded per 16 CFR 1500.19.
 
 == Description ==
 
 US law asks sellers of certain toys and games for young children to show a choking hazard warning, including a small parts warning when the product has small parts. Under 15 U.S.C. 1278(c) and 16 CFR 1500.20, this also applies to a website that offers a direct way to buy the product, so the warning belongs on the product page.
 
-Sim0 Choking Hazard Warnings for WooCommerce adds a Choking hazard tab to the product editor. You tick what applies to the product (small parts, balloons, small balls or marbles), and the plugin shows the matching cautionary statement from 16 CFR 1500.19 on the product page, under the signal word, the safety alert triangle and the words CHOKING HAZARD.
+Sim0 Choking Hazard and Small Parts Warnings adds a Choking hazard tab to the product editor. You tick what applies to the product (small parts, balloons, small balls or marbles), and the plugin shows the matching cautionary statement from 16 CFR 1500.19 on the product page, under the signal word, the safety alert triangle and the words CHOKING HAZARD.
 
 = The six statements =
 
@@ -64,7 +64,7 @@ Launch offer: 25% off your first year with code LAUNCH25, through December 31, 2
 == Installation ==
 
 1. Install and activate WooCommerce.
-2. In WordPress, go to Plugins > Add New, search for "Sim0 Choking Hazard Warnings for WooCommerce", then install and activate it.
+2. In WordPress, go to Plugins > Add New, search for "Sim0 Choking Hazard and Small Parts Warnings", then install and activate it.
 3. Go to WooCommerce > Settings > Products > Choking hazard and check the store settings.
 4. Edit a product, open the Choking hazard tab in the Product data box, choose what applies and update the product.
 
@@ -118,13 +118,23 @@ That depends on the product and the ages it is meant for, so the plugin does not
 
 Yes. It is free and GPL licensed, with no ads, no tracking and no external requests.
 
+= How can I see which products already show a choking hazard warning? =
+
+Open Products > All Products. The Choking hazard column says Shown for products that show a choking hazard warning and Not set for the rest. You can hide the column under Screen Options.
+
 == Screenshots ==
 
-1. A choking hazard warning for a marble toy below the add to cart button on a product page.
-2. The Choking hazard tab in the product editor, with the saved warning preview for small parts, balloons, small balls or marbles.
-3. Store settings under WooCommerce > Settings > Products > Choking hazard.
+1. A choking hazard warning for a toy with small parts and a small ball, below the add to cart button (Storefront theme).
+2. The Choking hazard tab in the product editor: small parts, latex balloon, small ball and marble options, with the saved warning preview.
+3. Store settings for the signal word and position under WooCommerce > Settings > Products > Choking hazard.
+4. New in 1.0.4: the Choking hazard column in Products > All Products shows which products have a warning.
 
 == Changelog ==
+
+= 1.0.4 =
+* New Choking hazard column in Products > All Products: it says Shown or Not set for each product, so you can spot toys that still need a warning. Hide it under Screen Options if you do not need it.
+* Clearer plugin name, short description, FAQ and new screenshots.
+* Tested with WordPress 7.2.
 
 = 1.0.3 =
 * Settings and Plugins screen: a Get Pro link to the paid Toy Safety Warnings plugin on Gumroad.
@@ -144,6 +154,9 @@ Yes. It is free and GPL licensed, with no ads, no tracking and no external reque
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.4 =
+Adds a Choking hazard column to the Products list. Tested with WordPress 7.2.
 
 = 1.0.3 =
 Adds a Get Pro link on the Plugins screen and on the Choking hazard settings page.

@@ -24,6 +24,8 @@ final class Sim0CHW_Admin {
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue' ) );
 		add_filter( 'manage_edit-product_columns', array( __CLASS__, 'add_list_column' ), 20 );
 		add_action( 'manage_product_posts_custom_column', array( __CLASS__, 'render_list_column' ), 10, 2 );
+		add_action( 'woocommerce_product_bulk_edit_end', array( __CLASS__, 'render_bulk_edit' ) );
+		add_action( 'woocommerce_product_bulk_edit_save', array( __CLASS__, 'save_bulk_edit' ) );
 	}
 
 	/**
@@ -95,7 +97,7 @@ final class Sim0CHW_Admin {
 		if ( 'edit.php' === $hook && $list_screen && 'edit-product' === $list_screen->id ) {
 			wp_register_style( 'sim0chw-list', false, array(), SIM0CHW_VERSION );
 			wp_enqueue_style( 'sim0chw-list' );
-			wp_add_inline_style( 'sim0chw-list', '.wp-list-table .column-sim0chw{width:8em;}.sim0chw-col-unset{color:#646970;}' );
+			wp_add_inline_style( 'sim0chw-list', '.wp-list-table .column-sim0chw{width:8em;}.sim0chw-col-unset{color:#646970;}.inline-edit-row .sim0chw-bulk{clear:both;}.inline-edit-row .sim0chw-bulk label{display:flow-root;clear:both;margin:.3em 0;}.inline-edit-row .sim0chw-bulk span.title{line-height:1.4;padding-top:.25em;}.inline-edit-row .sim0chw-bulk select{width:100%;max-width:22em;}' );
 			return;
 		}
 		if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) || 'product' !== get_post_type() ) {
@@ -202,5 +204,131 @@ final class Sim0CHW_Admin {
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 
 		Sim0CHW_Data::set( $product, $data );
+	}
+
+	/**
+	 * Check whether the product editor integration is paused.
+	 *
+	 * @return bool
+	 */
+	public static function is_paused() {
+		return false === has_filter( 'woocommerce_product_data_tabs', array( __CLASS__, 'add_tab' ) );
+	}
+
+	/**
+	 * Render a select field for bulk editing.
+	 *
+	 * @param string                    $name    Field name.
+	 * @param array<int|string, string> $options Option values and labels.
+	 * @return void
+	 */
+	private static function bulk_select( $name, $options ) {
+		echo '<select name="' . esc_attr( $name ) . '">';
+		foreach ( $options as $value => $label ) {
+			echo '<option value="' . esc_attr( (string) $value ) . '">' . esc_html( $label ) . '</option>';
+		}
+		echo '</select>';
+	}
+
+	/**
+	 * Render the choking hazard bulk edit fields.
+	 *
+	 * @return void
+	 */
+	public static function render_bulk_edit() {
+		if ( self::is_paused() ) {
+			return;
+		}
+
+		$no_change = array(
+			'' => __( 'No change', 'sim0-choking-hazard-warnings-for-woocommerce' ),
+		);
+		$yes_no    = $no_change + array(
+			'yes' => __( 'Yes', 'sim0-choking-hazard-warnings-for-woocommerce' ),
+			'off' => __( 'No', 'sim0-choking-hazard-warnings-for-woocommerce' ),
+		);
+		$choices   = Sim0CHW_Warning::item_choices();
+		$items     = $no_change + array(
+			'off'      => __( 'No', 'sim0-choking-hazard-warnings-for-woocommerce' ),
+			'is'       => $choices['is'],
+			'contains' => $choices['contains'],
+		);
+
+		echo '<div class="inline-edit-group sim0chw-bulk">';
+
+		echo '<label><span class="title">' . esc_html__( 'Small parts', 'sim0-choking-hazard-warnings-for-woocommerce' ) . '</span><span class="input-text-wrap">';
+		self::bulk_select( 'sim0chw_bulk_small_parts', $yes_no );
+		echo '</span></label>';
+
+		echo '<label><span class="title">' . esc_html__( 'Latex balloon', 'sim0-choking-hazard-warnings-for-woocommerce' ) . '</span><span class="input-text-wrap">';
+		self::bulk_select( 'sim0chw_bulk_balloon', $yes_no );
+		echo '</span></label>';
+
+		echo '<label><span class="title">' . esc_html__( 'Small ball', 'sim0-choking-hazard-warnings-for-woocommerce' ) . '</span><span class="input-text-wrap">';
+		self::bulk_select( 'sim0chw_bulk_ball', $items );
+		echo '</span></label>';
+
+		echo '<label><span class="title">' . esc_html__( 'Marble', 'sim0-choking-hazard-warnings-for-woocommerce' ) . '</span><span class="input-text-wrap">';
+		self::bulk_select( 'sim0chw_bulk_marble', $items );
+		echo '</span></label>';
+
+		echo '</div>';
+	}
+
+	/**
+	 * Save the requested choking hazard bulk edit changes.
+	 *
+	 * @param mixed $product Product being saved.
+	 * @return void
+	 */
+	public static function save_bulk_edit( $product ) {
+		if ( self::is_paused() || ! $product instanceof WC_Product ) {
+			return;
+		}
+
+		if ( ! current_user_can( 'edit_post', $product->get_id() ) ) {
+			return;
+		}
+
+		if (
+			! isset( $_REQUEST['woocommerce_quick_edit_nonce'] ) ||
+			! is_scalar( $_REQUEST['woocommerce_quick_edit_nonce'] ) ||
+			! wp_verify_nonce(
+				sanitize_text_field( wp_unslash( (string) $_REQUEST['woocommerce_quick_edit_nonce'] ) ),
+				'woocommerce_quick_edit_nonce'
+			)
+		) {
+			return;
+		}
+
+		$data = array();
+		foreach ( array( 'small_parts', 'balloon', 'ball', 'marble' ) as $key ) {
+			$name = 'sim0chw_bulk_' . $key;
+			if ( ! isset( $_REQUEST[ $name ] ) || ! is_scalar( $_REQUEST[ $name ] ) ) {
+				continue;
+			}
+
+			$value = trim( wp_unslash( (string) $_REQUEST[ $name ] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Validated against the allowed values below.
+			if ( '' === $value ) {
+				continue;
+			}
+
+			if ( 'off' === $value ) {
+				$data[ $key ] = '';
+			} elseif ( 'small_parts' === $key || 'balloon' === $key ) {
+				if ( 'yes' === $value ) {
+					$data[ $key ] = $value;
+				}
+			} elseif ( in_array( $value, array( 'is', 'contains' ), true ) ) {
+				$data[ $key ] = $value;
+			}
+		}
+
+		if ( empty( $data ) ) {
+			return;
+		}
+
+		Sim0CHW_Data::set( $product, $data );
+		$product->save();
 	}
 }

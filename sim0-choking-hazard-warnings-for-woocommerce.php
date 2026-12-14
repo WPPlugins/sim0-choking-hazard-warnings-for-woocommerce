@@ -2,7 +2,7 @@
 /**
  * Plugin Name:          Sim0 Choking Hazard and Small Parts Warnings for WooCommerce
  * Description:          Add US choking hazard warnings (16 CFR 1500.19 and 1500.20) to WooCommerce products and show them on the product page.
- * Version:              1.0.4
+ * Version:              1.0.5
  * Author:               Joe Simo
  * Text Domain:          sim0-choking-hazard-warnings-for-woocommerce
  * Domain Path:          /languages
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SIM0CHW_VERSION', '1.0.4' );
+define( 'SIM0CHW_VERSION', '1.0.5' );
 define( 'SIM0CHW_FILE', __FILE__ );
 define( 'SIM0CHW_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SIM0CHW_URL', plugin_dir_url( __FILE__ ) );

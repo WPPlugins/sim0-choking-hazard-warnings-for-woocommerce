@@ -24,6 +24,9 @@ final class Sim0CHW_Admin {
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue' ) );
 		add_filter( 'manage_edit-product_columns', array( __CLASS__, 'add_list_column' ), 20 );
 		add_action( 'manage_product_posts_custom_column', array( __CLASS__, 'render_list_column' ), 10, 2 );
+		add_action( 'restrict_manage_posts', array( __CLASS__, 'render_list_filter' ), 20 );
+		add_action( 'pre_get_posts', array( __CLASS__, 'apply_list_filter' ) );
+		add_filter( 'posts_where', array( __CLASS__, 'filter_off_where' ), 10, 2 );
 		add_action( 'woocommerce_product_bulk_edit_end', array( __CLASS__, 'render_bulk_edit' ) );
 		add_action( 'woocommerce_product_bulk_edit_save', array( __CLASS__, 'save_bulk_edit' ) );
 	}
@@ -49,6 +52,34 @@ final class Sim0CHW_Admin {
 	}
 
 	/**
+	 * Short human-readable labels for the active warnings on a product.
+	 *
+	 * @param WC_Product $product Product.
+	 * @return array<int, string>
+	 */
+	private static function warning_labels( WC_Product $product ): array {
+		$data   = Sim0CHW_Data::get_own( $product );
+		$labels = array();
+		if ( 'yes' === $data['small_parts'] ) {
+			$labels[] = __( 'Small parts', 'sim0-choking-hazard-warnings-for-woocommerce' );
+		}
+		if ( 'yes' === $data['balloon'] ) {
+			$labels[] = __( 'Latex balloon', 'sim0-choking-hazard-warnings-for-woocommerce' );
+		}
+		if ( 'is' === $data['ball'] ) {
+			$labels[] = __( 'Small ball', 'sim0-choking-hazard-warnings-for-woocommerce' );
+		} elseif ( 'contains' === $data['ball'] ) {
+			$labels[] = __( 'Contains small ball', 'sim0-choking-hazard-warnings-for-woocommerce' );
+		}
+		if ( 'is' === $data['marble'] ) {
+			$labels[] = __( 'Marble', 'sim0-choking-hazard-warnings-for-woocommerce' );
+		} elseif ( 'contains' === $data['marble'] ) {
+			$labels[] = __( 'Contains marble', 'sim0-choking-hazard-warnings-for-woocommerce' );
+		}
+		return $labels;
+	}
+
+	/**
 	 * Render the Choking hazard column: Shown when the product page shows one, Not set otherwise.
 	 *
 	 * @param string $column  Column id.
@@ -64,10 +95,161 @@ final class Sim0CHW_Admin {
 			return;
 		}
 		if ( null !== Sim0CHW_Data::get_warning( $product ) ) {
-			echo '<span class="sim0chw-col-shown">' . esc_html__( 'Shown', 'sim0-choking-hazard-warnings-for-woocommerce' ) . '</span>';
+			$labels = self::warning_labels( $product );
+			if ( ! empty( $labels ) ) {
+				echo '<span class="sim0chw-col-shown" title="' . esc_attr( implode( ', ', $labels ) ) . '">' . esc_html__( 'Shown', 'sim0-choking-hazard-warnings-for-woocommerce' ) . '</span>';
+			} else {
+				echo '<span class="sim0chw-col-shown">' . esc_html__( 'Shown', 'sim0-choking-hazard-warnings-for-woocommerce' ) . '</span>';
+			}
 		} else {
 			echo '<span class="sim0chw-col-unset">' . esc_html__( 'Not set', 'sim0-choking-hazard-warnings-for-woocommerce' ) . '</span>';
 		}
+	}
+
+	/**
+	 * Read the validated choking hazard Products list filter value from the query string.
+	 *
+	 * @return string One of 'on', 'off', 'small_parts', 'balloon', 'ball', 'marble', or ''.
+	 */
+	public static function get_list_filter(): string {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only Products list filter.
+		if ( ! isset( $_GET['sim0chw_filter'] ) || ! is_scalar( $_GET['sim0chw_filter'] ) ) {
+			return '';
+		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only Products list filter.
+		$value   = sanitize_key( wp_unslash( (string) $_GET['sim0chw_filter'] ) );
+		$allowed = array( 'on', 'off', 'small_parts', 'balloon', 'ball', 'marble' );
+		return in_array( $value, $allowed, true ) ? $value : '';
+	}
+
+	/**
+	 * Render the choking hazard filter dropdown in Products > All Products.
+	 *
+	 * @param string $post_type Current list table post type.
+	 * @return void
+	 */
+	public static function render_list_filter( $post_type ): void {
+		if ( 'product' !== $post_type || self::is_paused() ) {
+			return;
+		}
+		$current = self::get_list_filter();
+		$options = array(
+			''            => __( 'Filter by choking hazard', 'sim0-choking-hazard-warnings-for-woocommerce' ),
+			'on'          => __( 'Choking hazard: Shown', 'sim0-choking-hazard-warnings-for-woocommerce' ),
+			'off'         => __( 'Choking hazard: Not set', 'sim0-choking-hazard-warnings-for-woocommerce' ),
+			'small_parts' => __( 'Choking hazard: Small parts', 'sim0-choking-hazard-warnings-for-woocommerce' ),
+			'balloon'     => __( 'Choking hazard: Latex balloon', 'sim0-choking-hazard-warnings-for-woocommerce' ),
+			'ball'        => __( 'Choking hazard: Small ball', 'sim0-choking-hazard-warnings-for-woocommerce' ),
+			'marble'      => __( 'Choking hazard: Marble', 'sim0-choking-hazard-warnings-for-woocommerce' ),
+		);
+		echo '<select name="sim0chw_filter" id="sim0chw_filter" aria-label="' . esc_attr__( 'Filter by choking hazard', 'sim0-choking-hazard-warnings-for-woocommerce' ) . '">';
+		foreach ( $options as $value => $label ) {
+			echo '<option value="' . esc_attr( $value ) . '"' . selected( $current, $value, false ) . '>' . esc_html( $label ) . '</option>';
+		}
+		echo '</select>';
+	}
+
+	/**
+	 * Apply the choking hazard filter to the Products list main query.
+	 *
+	 * @param mixed $query Main WP_Query instance.
+	 * @return void
+	 */
+	public static function apply_list_filter( $query ): void {
+		if ( ! $query instanceof WP_Query || ! is_admin() || ! $query->is_main_query() || self::is_paused() ) {
+			return;
+		}
+		if ( 'product' !== $query->get( 'post_type' ) ) {
+			return;
+		}
+		$filter = self::get_list_filter();
+		if ( '' === $filter ) {
+			return;
+		}
+		if ( 'off' === $filter ) {
+			$query->set( 'sim0chw_filter_off', true );
+			return;
+		}
+		$meta_query = $query->get( 'meta_query' );
+		if ( ! is_array( $meta_query ) ) {
+			$meta_query = array();
+		} elseif ( ! empty( $meta_query ) && isset( $meta_query['relation'] ) && is_string( $meta_query['relation'] ) && 'OR' === strtoupper( $meta_query['relation'] ) ) {
+			$meta_query = array(
+				'relation' => 'AND',
+				$meta_query,
+			);
+		}
+		$prefix = Sim0CHW_Data::META_PREFIX;
+		if ( 'on' === $filter ) {
+			$meta_query[] = array(
+				'relation' => 'OR',
+				array(
+					'key'     => $prefix . 'small_parts',
+					'value'   => 'yes',
+					'compare' => '=',
+				),
+				array(
+					'key'     => $prefix . 'balloon',
+					'value'   => 'yes',
+					'compare' => '=',
+				),
+				array(
+					'key'     => $prefix . 'ball',
+					'value'   => array( 'is', 'contains' ),
+					'compare' => 'IN',
+				),
+				array(
+					'key'     => $prefix . 'marble',
+					'value'   => array( 'is', 'contains' ),
+					'compare' => 'IN',
+				),
+			);
+		} elseif ( 'small_parts' === $filter || 'balloon' === $filter ) {
+			$meta_query[] = array(
+				'key'     => $prefix . $filter,
+				'value'   => 'yes',
+				'compare' => '=',
+			);
+		} elseif ( 'ball' === $filter || 'marble' === $filter ) {
+			$meta_query[] = array(
+				'key'     => $prefix . $filter,
+				'value'   => array( 'is', 'contains' ),
+				'compare' => 'IN',
+			);
+		}
+		$query->set( 'meta_query', $meta_query );
+	}
+
+	/**
+	 * Append a NOT EXISTS clause when filtering for products with no active choking hazard warning.
+	 *
+	 * @param string $where SQL WHERE clause.
+	 * @param mixed  $query WP_Query instance.
+	 * @return string
+	 */
+	public static function filter_off_where( $where, $query ): string {
+		if ( ! $query instanceof WP_Query || self::is_paused() || true !== $query->get( 'sim0chw_filter_off' ) ) {
+			return $where;
+		}
+		global $wpdb;
+		$prefix = Sim0CHW_Data::META_PREFIX;
+		$sql    = $wpdb->prepare(
+			" AND NOT EXISTS ( SELECT 1 FROM {$wpdb->postmeta} AS sim0chw_pm WHERE sim0chw_pm.post_id = {$wpdb->posts}.ID AND ( ( sim0chw_pm.meta_key = %s AND sim0chw_pm.meta_value = %s ) OR ( sim0chw_pm.meta_key = %s AND sim0chw_pm.meta_value = %s ) OR ( sim0chw_pm.meta_key = %s AND sim0chw_pm.meta_value IN ( %s, %s ) ) OR ( sim0chw_pm.meta_key = %s AND sim0chw_pm.meta_value IN ( %s, %s ) ) ) )",
+			$prefix . 'small_parts',
+			'yes',
+			$prefix . 'balloon',
+			'yes',
+			$prefix . 'ball',
+			'is',
+			'contains',
+			$prefix . 'marble',
+			'is',
+			'contains'
+		);
+		if ( is_string( $sql ) ) {
+			$where .= $sql;
+		}
+		return $where;
 	}
 
 	/**
@@ -97,7 +279,7 @@ final class Sim0CHW_Admin {
 		if ( 'edit.php' === $hook && $list_screen && 'edit-product' === $list_screen->id ) {
 			wp_register_style( 'sim0chw-list', false, array(), SIM0CHW_VERSION );
 			wp_enqueue_style( 'sim0chw-list' );
-			wp_add_inline_style( 'sim0chw-list', '.wp-list-table .column-sim0chw{width:8em;}.sim0chw-col-unset{color:#646970;}.inline-edit-row .sim0chw-bulk{clear:both;}.inline-edit-row .sim0chw-bulk label{display:flow-root;clear:both;margin:.3em 0;}.inline-edit-row .sim0chw-bulk span.title{line-height:1.4;padding-top:.25em;}.inline-edit-row .sim0chw-bulk select{width:100%;max-width:22em;}' );
+			wp_add_inline_style( 'sim0chw-list', '.wp-list-table .column-sim0chw{width:8.5em;}.sim0chw-col-shown{color:#007017;font-weight:600;}.sim0chw-col-unset{color:#646970;}.inline-edit-row .sim0chw-bulk{clear:both;}.inline-edit-row .sim0chw-bulk label{display:flow-root;clear:both;margin:.3em 0;}.inline-edit-row .sim0chw-bulk span.title{line-height:1.4;padding-top:.25em;}.inline-edit-row .sim0chw-bulk select{width:100%;max-width:22em;}' );
 			return;
 		}
 		if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) || 'product' !== get_post_type() ) {

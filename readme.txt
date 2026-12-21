@@ -6,7 +6,7 @@ Tested up to: 7.2
 Requires PHP: 7.4
 WC requires at least: 8.5
 WC tested up to: 11.3
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,7 @@ When more than one statement applies, they are shown together under one signal w
 * Works with classic themes such as Storefront and with block themes such as Twenty Twenty-Five
 * For a variable product, the warning set on the product covers all of its variations
 * Bulk edit: set small parts, latex balloon, small ball and marble warnings on many products at once from Products > All Products
+* Products list filter: filter Products > All Products by choking hazard status or warning type (small parts, latex balloon, small ball, or marble)
 * Declares compatibility with High-Performance Order Storage (HPOS) and the Cart and Checkout blocks
 * No tracking, no ads, no external requests
 * Translation ready. The warning statements stay in English, as written in the regulation
@@ -125,7 +126,7 @@ Yes. It is free and GPL licensed, with no ads, no tracking and no external reque
 
 = How can I see which products already show a choking hazard warning? =
 
-Open Products > All Products. The Choking hazard column says Shown for products that show a choking hazard warning and Not set for the rest. You can hide the column under Screen Options.
+Open Products > All Products. The color-coded Choking hazard column says Shown in green for products that show a choking hazard warning and Not set for the rest. Hover over Shown to see which warning types are active on that product. Use the Filter by choking hazard dropdown above the table to list products with a warning shown, without one, or with a specific warning type (small parts, latex balloon, small ball, or marble), then use Bulk actions > Edit to update them together. You can hide the column under Screen Options.
 
 == Screenshots ==
 
@@ -133,9 +134,14 @@ Open Products > All Products. The Choking hazard column says Shown for products 
 2. The Choking hazard tab in the product editor: small parts, latex balloon, small ball and marble options, with the saved warning preview.
 3. Store settings for the signal word and position under WooCommerce > Settings > Products > Choking hazard.
 4. The Choking hazard column in Products > All Products shows which products have a warning.
-5. New in 1.0.5: choking hazard fields in Products > Bulk actions > Edit set the same warning on many products at once.
+5. Choking hazard fields in Products > Bulk actions > Edit set the same warning on many products at once.
+6. New in 1.0.6: Filter Products > All Products by choking hazard status or warning type before bulk editing.
 
 == Changelog ==
+
+= 1.0.6 =
+* New: Filter by choking hazard dropdown in Products > All Products, so you can filter by warning shown, not set, or warning type (small parts, latex balloon, small ball, or marble) before bulk editing.
+* Clearer Choking hazard column: Shown is now color-coded in green, and hovering over Shown lists the active warning types for that product.
 
 = 1.0.5 =
 * New: bulk edit. In Products > All Products, choose Bulk actions > Edit to set the small parts, latex balloon, small ball and marble warnings on many products at once. Fields left on No change keep each product's own value.
@@ -163,6 +169,9 @@ Open Products > All Products. The Choking hazard column says Shown for products 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.6 =
+Adds a Filter by choking hazard dropdown to Products > All Products and a color-coded Choking hazard column with active warning tooltips.
 
 = 1.0.5 =
 Adds choking hazard fields to Products > Bulk actions > Edit, so you can set one warning on many products at once.
